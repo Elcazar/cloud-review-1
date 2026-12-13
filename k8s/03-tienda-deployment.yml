@@ -1,37 +1,37 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: 
+  name: tienda-web
 spec:
-  replicas: 
+  replicas: 1
   selector:
     matchLabels:
-      app: 
+      app: tienda-web
   template:
     metadata:
       labels:
-        app: 
+        app: tienda-web
     spec:
       containers:
-      - name: 
-        image: 
+      - name: tienda-web-container
+        image: registry.k8s.io/hpa-example
         ports:
-        - containerPort: 
+        - containerPort: 80
         resources:
           requests:
-            cpu: 
-            memory: 
+            cpu: 100m
+            memory: 64Mi
           limits:
-            cpu: 
-            memory: 
+            cpu: 500m
+            memory: 128Mi
         readinessProbe:
-          httpGet:
-            path: 
-            port: 
-          periodSeconds: 
+          httpGet: 
+            path: /readyz
+            port: 80
+          periodSeconds: 5
         livenessProbe:
-          httpGet:
-            path: 
-            port: 
-          initialDelaySeconds: 
-          periodSeconds: 
+          httpGet: 
+            path: /healthz
+            port: 80
+          initialDelaySeconds: 15
+          periodSeconds: 10

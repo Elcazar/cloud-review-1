@@ -28,3 +28,5 @@ jobs:
         gcloud container clusters get-credentials $GKE_CLUSTER --zone $GKE_ZONE
         kubectl apply -f k8s/01-almacen-headless.yml
         kubectl apply -f k8s/02-almacen-statefulset.yml
+        kubectl apply -f k8s/03-tienda-deployment.yml
+        kubectl apply -f k8s/04-tienda-service.yml
