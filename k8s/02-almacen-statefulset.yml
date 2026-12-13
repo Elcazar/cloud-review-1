@@ -1,32 +1,32 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: 
+  name: almacen
 spec:
-  serviceName: 
-  replicas: 
+  serviceName: StatefulSet
+  replicas: 3
   selector:
     matchLabels:
-      app: 
+      app: almacen
   template:
     metadata:
       labels:
-        app: 
+        app: almacen
     spec:
       containers:
-      - name: 
-        image: 
+      - name: almacen-container
+        image: nginx:latest
         ports:
-        - containerPort: 
+        - containerPort: 80
         volumeMounts:
-        - name: 
-          mountPath: 
+        - name: contains
+          mountPath: /usr/share/nginx/html
   volumeClaimTemplates:
   - metadata:
-      name: 
+      name: contains
     spec:
       accessModes:
-      - 
+      - ReadWriteOnce
       resources:
         requests:
-          storage: 
+          storage: 1Gi
