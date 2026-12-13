@@ -135,6 +135,26 @@ kubectl get hpa tienda-hpa -w
 Los requisitos están en la cabecera. Encuentra **todos** los errores. Para cada uno: qué está mal,
 cómo se arregla y qué síntoma verías (`kubectl get pods`, `get hpa`, `get endpoints`, `describe`…).
 
+
+
+## Challenge 7: Que lo despliegue GitHub
+**Fichero:** `.github/workflows/deploy.yml` (mismo esqueleto que el del challenge de clase)
+
+1. Sube esta carpeta a un repo nuevo tuyo (rama `main`) y crea los secrets `GKE_CLUSTER`, `GKE_ZONE` y `GCP_SA_KEY`.
+2. Rellena `env:` y `credentials_json:`.
+3. En el paso `Deploy to GKE`, añade:
+   * Los `kubectl apply` de los 5 ficheros de `k8s/` en un orden con sentido.
+   * Una espera a que **el StatefulSet** y **el Deployment** estén listos.
+     (Pista: `kubectl rollout status` también funciona con `statefulset/...`.)
+   * Un bucle que escriba en cada `almacen-N` un `index.html` con el texto `Soy el almacen-N`.
+4. Borra todo del clúster (ver *Limpieza*), haz push y comprueba que el workflow lo levanta todo solo.
+
+**Validación:** Actions en verde, y luego:
+```bash
+kubectl get pods
+for i in 0 1 2; do kubectl exec almacen-$i -- cat /usr/share/nginx/html/index.html; done
+```
+
 ---
 
 ## Preguntas de comprensión
