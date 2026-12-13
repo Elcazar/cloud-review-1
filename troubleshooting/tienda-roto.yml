@@ -8,7 +8,7 @@ kind: Service
 metadata:
   name: caja-hl
 spec:
-  type: None
+  clusterIP: None
   selector:
     app: caja
   ports:
@@ -20,7 +20,7 @@ kind: StatefulSet
 metadata:
   name: caja
 spec:
-  serviceName: caja-headless
+  serviceName: caja-hl    # nombres coinciden
   replicas: 2
   selector:
     matchLabels:
@@ -40,7 +40,7 @@ spec:
           mountPath: /usr/share/nginx/html
   volumeClaimTemplates:
   - metadata:
-      name: datos
+      name: disco # nomnre coinciden
     spec:
       accessModes:
       - ReadWriteOnce
@@ -70,7 +70,7 @@ spec:
         readinessProbe:
           httpGet:
             path: /
-            port: 8080
+            port: 80    
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -80,9 +80,9 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: escaparate-deploy
-  minReplicas: 3
-  maxReplicas: 1
+    name: escaparate    # nombre
+  minReplicas: 1
+  maxReplicas: 3   # cambiados
   metrics:
   - type: Resource
     resource:
