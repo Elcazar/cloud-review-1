@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: 
+spec:
+  serviceName: 
+  replicas: 
+  selector:
+    matchLabels:
+      app: 
+  template:
+    metadata:
+      labels:
+        app: 
+    spec:
+      containers:
+      - name: 
+        image: 
+        ports:
+        - containerPort: 
+        volumeMounts:
+        - name: 
+          mountPath: 
+  volumeClaimTemplates:
+  - metadata:
+      name: 
+    spec:
+      accessModes:
+      - 
+      resources:
+        requests:
+          storage: 

@@ -1,0 +1,92 @@
+# Challenge 6: este fichero tiene ERRORES. Encuéntralos todos.
+# Lo que DEBERÍA hacer:
+#   - Un StatefulSet "caja" de 2 réplicas de nginx, cada una con su propio disco de 1Gi
+#     en /usr/share/nginx/html, con su Service headless.
+#   - Un Deployment "escaparate" de nginx que escale entre 1 y 3 réplicas al 60% de CPU.
+apiVersion: v1
+kind: Service
+metadata:
+  name: caja-hl
+spec:
+  type: None
+  selector:
+    app: caja
+  ports:
+  - name: web
+    port: 80
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: caja
+spec:
+  serviceName: caja-headless
+  replicas: 2
+  selector:
+    matchLabels:
+      app: caja
+  template:
+    metadata:
+      labels:
+        app: caja
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: disco
+          mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:
+  - metadata:
+      name: datos
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: escaparate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: escaparate
+  template:
+    metadata:
+      labels:
+        app: escaparate
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: escaparate-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: escaparate-deploy
+  minReplicas: 3
+  maxReplicas: 1
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60
