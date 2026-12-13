@@ -30,3 +30,4 @@ jobs:
         kubectl apply -f k8s/02-almacen-statefulset.yml
         kubectl apply -f k8s/03-tienda-deployment.yml
         kubectl apply -f k8s/04-tienda-service.yml
+        kubectl apply -f k8s/05-tienda-hpa.yml
