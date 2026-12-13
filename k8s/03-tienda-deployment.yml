@@ -26,12 +26,12 @@ spec:
             memory: 128Mi
         readinessProbe:
           httpGet: 
-            path: /readyz
+            path: /
             port: 80
           periodSeconds: 5
         livenessProbe:
           httpGet: 
-            path: /healthz
+            path: /
             port: 80
           initialDelaySeconds: 15
           periodSeconds: 10
