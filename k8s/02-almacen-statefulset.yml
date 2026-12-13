@@ -3,7 +3,7 @@ kind: StatefulSet
 metadata:
   name: almacen
 spec:
-  serviceName: StatefulSet
+  serviceName: almacen-stateful
   replicas: 3
   selector:
     matchLabels:
